@@ -2,19 +2,19 @@ The core of the CyVerse UK infrastructure revolves around the Agave API (<http:/
 
 ## App creation FAQ
 
-* [General questions](#General questions)
-  * [[ What do I need to create an Agave app? ]]
-  * [[ What should the app description file contain? ]]
-  * [[ What should the wrapper script contain?]]
-  * [[ What does the HTCondor submit template do?]]
-  * [[ Where do my app assets live (deployment system)? ]]
-  * [[ Where does my app execute (execution system)? ]]
-  * [[ Where should I put my app files? ]] 
-  * [[ Where is the app working directory? ]]
-  * [[ How do I register Agave credentials? ]] 
-  * [[ How do I start an Agave job? ]] 
-  * [[ I get an error saying "Invalid credentials". ]]
-  * [[ I get an error saying "No permissions to publish app on system X" when trying to register an app. ]]
+* <a href="#general_q">General questions</a>
+  * <a href="#faq1">What do I need to create an Agave app?</a>
+  * <a href="#faq2">What should the app description file contain?</a>
+  * <a href="#faq3">What should the wrapper script contain?</a>
+  * <a href="#faq4">What does the HTCondor submit template do?</a>
+  * <a href="#faq5">Where do my app assets live (deployment system)?</a>
+  * <a href="#faq6">Where does my app execute (execution system)?</a>
+  * <a href="#faq7">Where should I put my app files?</a> 
+  * <a href="#faq8">Where is the app working directory?</a>
+  * <a href="#faq9">How do I register Agave credentials?</a> 
+  * <a href="#faq10">How do I start an Agave job?</a>
+  * <a href="#faq11">I get an error saying "Invalid credentials".</a>
+  * <a href="#faq12">I get an error saying "No permissions to publish app on system X" when trying to register an app.</a>
 * [[ Running your app, HTCondor & Docker ]]
   * [[ How is my app submitted to the job system? ]]
   * [[ How do I create a Docker image for running a job? ]]
