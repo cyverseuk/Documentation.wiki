@@ -2,7 +2,12 @@
 
 The iPlant UK project is funded by a BBSRC grant and is a collaboration between The Earlham Institute (EI) in Norwich, University of Warwick, University of Liverpool, and University of Nottingham. The goal is to establish an overseas node of the iPlant platform to facilitate a wide range of life science research. See <iplantuk.org> for news and updates; this wiki is meant as a technical reference for the project.
 
-## About iPlant
+* <a href="#about">About iPlant</a>
+* <a href="#iplantuk">iPlant UK</a>
+    * <a href="#hardware">Hardware overview</a>
+    * <a href="uktools">UK developed tools</a>
+
+## <div id="about">About iPlant</div>
 
 iPlant is an online life sciences platform established at the University of Arizona and funded by the NSF. Its goal is to develop and expand the cyberinfastructure needed for modern day computational life sciences research. As modern biology becomes a 'big data' science with the increase of high throughput analysis methods, researchers in all fields have to cope with enormous datasets that require a lot of computational resources. While some labs are investing to build their own cyberinfastructure to deal with this onslaught of data, most research groups do not posess the knowledge and resources to build and maintain computational hardware. The goal of the iPlant project is to allow these scientists to handle and examine their data through a publicly available platform, at no cost. 
 
@@ -16,15 +21,15 @@ Currently the iPlant project offers a number of 'products':
 
 In addition to the tools created by the iPlant collaboration, many external projects that build on the iPlant resources have been created such as CoGe, iMicrobe and the 1000 Plant Transcriptomes Project.
 
-## iPlant UK
+## <div id="iplantuk">iPlant UK</div>
 
 The goal of the iPlant UK project is to add a physical hardware node to the iPlant network based in Norwich and to integrate a number of existing tools and pipelines from the Universities of Liverpool, Warwick and Nottingham. 
 
-### Hardware overview
+### <div id="hardware">Hardware overview</div>
 
 For an overview of the available hardware in the UK project, please consult the CyVerse UK Infrastructure page.
 
-### UK developed tools
+### <div id="uktools">UK developed tools</div>
 
 For an overview of the tools that are being integrated and their status consult the individual University project pages:
 
