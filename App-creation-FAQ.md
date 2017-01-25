@@ -1,5 +1,3 @@
-## App creation FAQ
-
 * <a href="#general_q">General questions</a>
   * <a href="#faq1">What do I need to create an Agave app?</a>
   * <a href="#faq2">What should the app description file contain?</a>
