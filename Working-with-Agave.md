@@ -26,13 +26,13 @@ The core of the CyVerse UK infrastructure revolves around the Agave API (<http:/
   * [[ How can I track my jobs progress? ]]
   * [[ How do I use user parameters and files with my job? ]]
 
-### General questions
+### <div id="general_q">General questions</div>
 
-#### What do I need to create an Agave app?
+#### <div id="faq1">What do I need to create an Agave app?</div>
 
 You will need an app description file (JSON), a wrapper script, a test script and a template submission file for HTCondor (optional). See the <a href="https://github.com/cyverseuk/renseq">renseq</a> app repository for examples.
 
-####  What should the app description file contain?
+####  <div id="faq2">What should the app description file contain?</div>
 
 The app description file contains JSON describing the app. It is documented in detail <a href="http://developer.agaveapi.co/#apps">here</a>. This is an example app description file, containing the minimum fields that are needed:
 ```
