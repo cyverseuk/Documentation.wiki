@@ -1,6 +1,5 @@
 ##Register and run apps with Agave API
 
-Index:
 * <a href="#registering-an-app">Registering an App</a>
     * <a href="#additional-notes-on-the-json-file">Additional notes on the JSON file</a>
     * <a href="#docker-integration">Docker integration</a>
