@@ -3,3 +3,8 @@
   * [[ News, Events and Workshops ]]
   * [[ University of Liverpool ]]
   * [[ University of Warwick ]]
+* [[ Working with Agave ]]
+* [[ Adding apps through Agave Tutorial ]]
+* [[ EI CyVerse Layout and structure ]]
+  * [[ Node deployment checklist ]]
+  * [[ EI PerfSonar setup ]]
