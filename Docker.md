@@ -1,6 +1,5 @@
 ##Create and run apps in Docker containers
 
-Index:
 * <a href="#very-short-docker-overview">Very short Docker Overview</a>
 * <a href="#creating-a-docker-image">Creating a Docker Image</a>
 * <a href="#build-a-docker-image">Build a Docker Image</a>
