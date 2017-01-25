@@ -1,12 +1,12 @@
 ##Create and run apps in Docker containers
 
 Index:
-* <a href="#very_short_docker_overview">Very short Docker Overview</a>
-* <a href="#creating_a_docker_image">Creating a Docker Image</a>
-* <a href="#build_image">Build a Docker Image</a>
-* <a href="#run">Run a Container</a>
-* <a href="#more">More on Docker</a>
-* <a href="#condor">Condor integration</a>
+* <a href="#very-short-docker-overview">Very short Docker Overview</a>
+* <a href="#creating-a-docker-image">Creating a Docker Image</a>
+* <a href="#build-a-docker-image">Build a Docker Image</a>
+* <a href="#run-a-container">Run a Container</a>
+* <a href="#more-on-docker">More on Docker</a>
+* <a href="#condor-integration">Condor integration</a>
 
 ###<div id="overview">Very short Docker Overview</div>  
 
