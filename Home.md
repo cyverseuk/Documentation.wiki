@@ -33,6 +33,6 @@ For an overview of the available hardware in the UK project, please consult the 
 
 For an overview of the tools that are being integrated and their status consult the individual University project pages:
 
-* University of Warwick
-* University of Liverpool
+* [[ University of Warwick ]]
+* [[ University of Liverpool ]]
 * University of Nottingham
