@@ -27,7 +27,7 @@ The goal of the iPlant UK project is to add a physical hardware node to the iPla
 
 ### <div id="hardware">Hardware overview</div>
 
-For an overview of the available hardware in the UK project, please consult the CyVerse UK Infrastructure page.
+For an overview of the available hardware in the UK project, please consult the [[ CyVerse UK Infrastructure ]] page.
 
 ### <div id="uktools">UK developed tools</div>
 
