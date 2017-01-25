@@ -2,7 +2,7 @@ The core of the CyVerse UK infrastructure revolves around the Agave API (<http:/
 
 ## App creation FAQ
 
-* [[ General questions ]]
+* [General questions](#General questions)
   * [[ What do I need to create an Agave app? ]]
   * [[ What should the app description file contain? ]]
   * [[ What should the wrapper script contain?]]
