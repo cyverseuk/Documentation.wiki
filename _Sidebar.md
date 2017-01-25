@@ -4,3 +4,6 @@
   * [[ University of Liverpool ]]
   * [[ University of Warwick ]]
 * [[ Working with Agave ]]
+  * [[ Docker ]]
+  * [[ Agave apps ]]
+  * [[ App creation FAQ ]]
