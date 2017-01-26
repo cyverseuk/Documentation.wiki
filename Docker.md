@@ -57,7 +57,7 @@ Another useful feature of the automated build is to publicly display the DockerF
 
 For CyVerseUK images when there is a change in the image, a new build with the same tag as the GitHub release will be triggered to keep track of the different versions. At the same time also an update of the `:latest` tag is triggered (you need to manually add a rule for this to happen, it's not done automatically).
 
-*Known problems with automate built:** for very big images the automate built will fail (e.g. cyverseuk/polymarker_wheat ~10G) due to a timeout. This works fine by command line. Also in the future we won't need this kind of images (it was basically incorporating a volume) as the storage system will store common data to transfer to Condor.
+**Known problems with automate built:** for very big images the automate built will fail (e.g. cyverseuk/polymarker_wheat ~10G) due to a timeout. This works fine by command line. Also in the future we won't need this kind of images (it was basically incorporating a volume) as the storage system will store common data to transfer to Condor.
 
 ###<div id="run">Run a Container</div>
 
