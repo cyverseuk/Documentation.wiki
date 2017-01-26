@@ -207,9 +207,9 @@ The first thing we'll need to describe are some basic parameters of our app:
 "version"       : "0.0.1",
 "executionType" : "CLI",
 ```
-</p></details>  
-The App ID will be generated from the name and version number and this combination *must be unique*. You can delete the previous one (if there was an error), or increase the version number (if you need to make an updated version).  
-Next, we'll specify where and how the app will run:   
+</p></details>   
+The App ID will be generated from the name and version number and this combination *must be unique*. You can delete the previous one (if there was an error), or increase the version number (if you need to make an updated version).   
+Next, we'll specify where and how the app will run:    
 <details>
  <summary>Expand source</summary>
  <p>
@@ -220,14 +220,14 @@ Next, we'll specify where and how the app will run:
 "testPath"         : "test.sh",
 "parallelism"      : "SERIAL",
 ```
-</p></details>   
+</p></details>    
 When specifying an `executionSystem` only like above, *you must make sure your app assets are already present on the system!*. This means that you need admin access to your execution system. Often this is not the case. To remedy this, we can store our apps assets on the CyVerse Datastore and specify a "deploymentSystem" parameter like so:  
 ```"deploymentSystem" : "data.iplantcollaborative.org",```  
-Finally, we'll specify our apps inputs:   
+Finally, we'll specify our apps inputs:    
 <details>
   <summary>Expand source</summary>
   <p>
-```
+  ```
 "inputs" : [ {
     "id": "query",
     "details" : {
@@ -247,7 +247,7 @@ Finally, we'll specify our apps inputs:
 ],
 "parameters" : [ ]
 ```
-</p></details>   
+</p></details>    
 We're leaving parameters empty, but we could add any BLAST command line parameters here. Now that we have specified this, we'll have to actually upload our app's assets to CyVerse.
 
 ##### Storing App assets with CyVerse
