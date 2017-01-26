@@ -2,10 +2,10 @@
 
 The iPlant UK project is funded by a BBSRC grant and is a collaboration between The Earlham Institute (EI) in Norwich, University of Warwick, University of Liverpool, and University of Nottingham. The goal is to establish an overseas node of the iPlant platform to facilitate a wide range of life science research. See <iplantuk.org> for news and updates; this wiki is meant as a technical reference for the project.
 
-* <a href="#about">About iPlant</a>
-* <a href="#iplantuk">iPlant UK</a>
-    * <a href="#hardware">Hardware overview</a>
-    * <a href="uktools">UK developed tools</a>
+* <a href="#about-iplant">About iPlant</a>
+* <a href="#iplant-uk">iPlant UK</a>
+    * <a href="#hardware-overview">Hardware overview</a>
+    * <a href="uk-developed-tools">UK developed tools</a>
 
 ## <div id="about">About iPlant</div>
 
