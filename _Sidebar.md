@@ -3,6 +3,7 @@
   * [[ News, Events and Workshops ]]
   * [[ University of Liverpool ]]
   * [[ University of Warwick ]]
+  * [[ University of Notthingham ]]
 * [[ Working with Agave ]]
   * [[ Docker ]]
   * [[ Agave apps ]]
