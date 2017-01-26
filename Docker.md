@@ -42,22 +42,23 @@ The easier way to build a Docker image once written the Dockerfile is to run the
 ```
 docker build -t image_name[:tag] path/to/Dockerfile
 ```
-Each image can be provided at build time with a tag (default one is `latest`). (it's a good idea to have one Dockerfile per folder, hence you can run the previous command in ```.```)
+Each image can be provided at build time with a tag (default one is `latest`). (it's a good idea to have one Dockerfile per folder, hence you can run the previous command in ```.```).  
+Please *always* provide a tag if you wish to use the container to run an app on the CyVerse system. Pulling `:latest` doesn't assure to have the most update app on the system, and hide some possibly important information to the final user/poor debugger person.
 
-####DockerHub and Automated Build
+#### DockerHub and Automated Build
 
-To make an image publicly available this needs to be uploaded in DockerHub. You will have to create an account for yourself/your organization and follow the official documentation. To summarize use the following command:  
+To make an image publicly available this needs to be uploaded in DockerHub (or some other register, you may want to collaborate to Biocontainers, if your image adhere with their guidelines). You will have to create an account for yourself/your organization and follow the official documentation. To summarize use the following command:  
 ```
 docker tag <image_ID> <DockerHub_username/image_name[:tag]>
 ```  
-`<image_ID>` can be easily determined with `docker images`. Note that <DockerHub_username/image_name> needs to be manually created in DockerHub prior to the above command to be run.
+`<image_ID>` can be easily determined with `docker images`. Note that <DockerHub_username/image_name> needs to be manually created in DockerHub *prior* to the above command to be run.
 CyVerseUK Docker images can be found under the <a href=https://hub.docker.com/u/cyverseuk/>cyverseuk</a> organization.  
 ![Dockerhub view of CyVerse organization](https://raw.githubusercontent.com/cyverseuk/Documentation/master/media/dockerhub_view.png)  
 We are using automated build, that allows to trigger a new build every time the linked GitHub repository is updated.  
 Another useful feature of the automated build is to publicly display the DockerFile, allowing the user to know exactly how the image was built and what to expect from a container that is running it. GitHub `README.md` file is made into the Docker image long description.  
 ![view of a Dockerfile available publicly on Dockerhub](https://github.com/cyverseuk/Documentation/blob/master/media/dockerfile_ex.png?raw=true)  
 
-For CyVerseUK images when there is a change in the image, a new build with the same tag as the GitHub release will be triggered to keep track of the different versions. At the same time also an update of the `:latest` tag is triggered (you need to manually add a rule for this to happen, it's not done automatically).
+For CyVerseUK images when there is a change in the image, a new build with the same tag as the GitHub release is triggered to keep track of the different versions. At the same time also an update of the `:latest` tag is triggered (you need to manually add a rule for this to happen, it's not done automatically).
 
 **Known problems with automate built:** for very big images the automate built will fail (e.g. cyverseuk/polymarker_wheat ~10G) due to a timeout. This works fine by command line. Also in the future we won't need this kind of images (it was basically incorporating a volume) as the storage system will store common data to transfer to Condor.
 
