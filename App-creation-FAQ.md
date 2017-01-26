@@ -107,7 +107,7 @@ The app description file contains JSON describing the app. It is documented in d
 ```
 </p></details>
 
-#### <div id="faq3"> What should the wrapper script contain?</div>
+#### <div id="faq3">What should the wrapper script contain?</div>
 
 The wrapper script is executed on your execution system by Agave after expansion of the variables in it. See <a href="http://developer.agaveapi.co/#wrapper-templates">here</a> for details. This is an example wrapper script for the app described above:  
 <details>
