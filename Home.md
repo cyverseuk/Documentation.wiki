@@ -13,11 +13,11 @@ iPlant is an online life sciences platform established at the University of Ariz
 
 Currently the iPlant project offers a number of 'products':
 
-* Atmosphere - An online cloud computing service where users can create maintain and use Virtual Machines from their web browser
-* Discovery Enironment - A browser-based interface through which researchers can use bioinformatic tools using an easy to use GUI
-* DNA Subway - An educational tools for students to explore and learn about bioinformatics
-* Bisque - A tool for image management and image metadata management
-* Data Commons (coming soon) - A platform to organize, share and manage scientific data
+* **Atmosphere** - An online cloud computing service where users can create maintain and use Virtual Machines from their web browser
+* **Discovery Environment** - A browser-based interface through which researchers can use bioinformatic tools using an easy to use GUI
+* **DNA Subway** - An educational tools for students to explore and learn about bioinformatics
+* **Bisque** - A tool for image management and image metadata management
+* **Data Commons** (coming soon) - A platform to organize, share and manage scientific data
 
 In addition to the tools created by the iPlant collaboration, many external projects that build on the iPlant resources have been created such as CoGe, iMicrobe and the 1000 Plant Transcriptomes Project.
 
@@ -35,4 +35,4 @@ For an overview of the tools that are being integrated and their status consult 
 
 * [[ University of Warwick ]]
 * [[ University of Liverpool ]]
-* University of Nottingham
+* [[ University of Nottingham ]]
