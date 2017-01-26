@@ -12,6 +12,8 @@
 Docker containers are similar to lightweight virtual machines, but have a different architecture and are organized in layers.  
 For our purposes here we care about them to be lightweight and to provide the user with a virtually isolated environment that includes the application and all its dependencies. Working with Docker containers also enable portability between systems and allow us to provide users with an additional service, in case they don't wish to use Agave applications.  
 
+<a href="http://biocontainers.pro/">Biocontainers</a> offers a long list of bioinformatics containerized applications you may need.  
+
 ###<div id="creating_image">Creating a Docker Image</div>
 
 To create a Docker Image you will need to download and install <a href=https://www.docker.com/products/overview>Docker</a> for your distribution.
