@@ -2,15 +2,15 @@
 
 * <a href="#registering-an-app">Registering an App</a>
     * <a href="#preliminary-steps">Preliminary steps</a>
-        * <a href="#1--setting-up-agave-api-access">1 - Setting Up Agave API Access</a>
-        * <a href="#2--system-registration-skip-if-using-ei-hardware">2 - System registration (skip if using EI hardware)
-            * <a href="#execution-system-json--system-basics>Execution System JSON - System Basics</a>
-            * <a href="#execution-system-json--storage">Execution System JSON - Storage</a>
-            * <a href="#execution-system-json--queues">Execution System JSON - Queues</a>
-            * <a href="#execution-system-json--login">Execution System JSON - Login</a>
+        * <a href="#1---setting-up-agave-api-access">1 - Setting Up Agave API Access</a>
+        * <a href="#2---system-registration-skip-if-using-ei-hardware">2 - System registration (skip if using EI hardware)
+            * <a href="#execution-system-json---system-basics>Execution System JSON - System Basics</a>
+            * <a href="#execution-system-json---storage">Execution System JSON - Storage</a>
+            * <a href="#execution-system-json---queues">Execution System JSON - Queues</a>
+            * <a href="#execution-system-json---login">Execution System JSON - Login</a>
             * <a href="#registering-the-execution-system">Registering the execution system</a>
     * <a href="#app-registration">App registration</a>
-        * <a href="#app-json--front-matter">App JSON - Front matter</a>
+        * <a href="#app-json---front-matter">App JSON - Front matter</a>
         * <a href="#storing-app-assets-with-cyverse">Storing App assets with CyVerse</a>
         * <a href="#creating-the-app-assets">Creating the App assets</a>
         * <a href="#registering-app-in-agave">Registering App in Agave</a>
@@ -22,7 +22,7 @@
 
 ********
 
-###<dev id="registering">Registering an App</dev>
+### Registering an App
 
 #### Preliminary steps
 
