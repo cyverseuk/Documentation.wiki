@@ -56,7 +56,7 @@ The variables mostly speak for themselves. The `executionType` variable can be e
 
 ###### Execution System JSON - Storage
 
-All Execution systems need to define storage as scratch space. For this example, we'll assume you have a scratch directory mounted somewhere on `/mnt/` (an SSHFS for example)  
+All Execution systems need to define storage as scratch space. For this example, we'll assume you have a scratch directory mounted somewhere on `/mnt/` (an SSHFS for example)   
 <details>
  <summary>Expand source</summary>
  <p>
@@ -101,7 +101,7 @@ You'll want to change the variables to suit your system.
 
 ###### Execution System JSON - Login
 
-Lastly, Agave will need to know information to login to the Execution system. This can be specified using a Login object, which is specified as follows:  
+Lastly, Agave will need to know information to login to the Execution system. This can be specified using a Login object, which is specified as follows:   
 <details>
  <summary>Expand source</summary>
  <p>
@@ -117,8 +117,8 @@ Lastly, Agave will need to know information to login to the Execution system. Th
   }
 }
 ```
-</p></details>  
-Like mentioned before, posting your password in plaintext is usually a bad idea. We can specify a login object using public and private keys as well. To do this we'll change the `auth` part of the object as follows:  
+</p></details>   
+Like mentioned before, posting your password in plaintext is usually a bad idea. We can specify a login object using public and private keys as well. To do this we'll change the `auth` part of the object as follows:   
 <details>
  <summary> Expand source</summary>
  <p>
@@ -130,14 +130,14 @@ Like mentioned before, posting your password in plaintext is usually a bad idea.
   "privateKey" : "-----BEGIN RSA PRIVATE KEY-----*private key here*-----END RSA PRIVATE KEY-----"
 }
 ```
-</p><details>  
+</p><details>   
 An important thing to note when using keypairs is that your private key should be JSON encoded before pasting it into the JSON file using the jsonpki command:  
 ```json-pki --private /path/to/private/id_rsa```  
 If necessary, a password for the file can be specified using `--password`. 
 
 ###### Registering the execution system
 
-Now that we have defined our system, you can find the completed JSON file below:  
+Now that we have defined our system, you can find the completed JSON file below:   
 <details>
  <summary>Expand source</summary>
  <p>
@@ -186,7 +186,7 @@ Now that we have defined our system, you can find the completed JSON file below:
   }
 }
 ```
-</p></details>
+</p></details>  
 Let's use it to register the system on Agave:  
 ```systems-addupdate -v -F TutSystem.json```  
 A large amount of JSON describing our new system will be returned to confirm the registration. Now that we have an execution system, let's move on to registering our workflow as an App in the next part.  
@@ -197,7 +197,7 @@ An App in the Agave API means a workflow that is wrapped into a single unit whic
 
 ##### App JSON - Front matter
 
-The first thing we'll need to describe are some basic parameters of our app:  
+The first thing we'll need to describe are some basic parameters of our app:   
 <details>
  <summary>Expand source</summary>
  <p>
@@ -207,9 +207,9 @@ The first thing we'll need to describe are some basic parameters of our app:
 "version"       : "0.0.1",
 "executionType" : "CLI",
 ```
-</p></details>
+</p></details>  
 The App ID will be generated from the name and version number and this combination *must be unique*. You can delete the previous one (if there was an error), or increase the version number (if you need to make an updated version).  
-Next, we'll specify where and how the app will run:  
+Next, we'll specify where and how the app will run:   
 <details>
  <summary>Expand source</summary>
  <p>
@@ -220,10 +220,10 @@ Next, we'll specify where and how the app will run:
 "testPath"         : "test.sh",
 "parallelism"      : "SERIAL",
 ```
-</p></details>  
+</p></details>   
 When specifying an `executionSystem` only like above, *you must make sure your app assets are already present on the system!*. This means that you need admin access to your execution system. Often this is not the case. To remedy this, we can store our apps assets on the CyVerse Datastore and specify a "deploymentSystem" parameter like so:  
 ```"deploymentSystem" : "data.iplantcollaborative.org",```  
-Finally, we'll specify our apps inputs:  
+Finally, we'll specify our apps inputs:   
 <details>
   <summary>Expand source</summary>
   <p>
@@ -247,12 +247,16 @@ Finally, we'll specify our apps inputs:
 ],
 "parameters" : [ ]
 ```
-</p></details>  
+</p></details>   
 We're leaving parameters empty, but we could add any BLAST command line parameters here. Now that we have specified this, we'll have to actually upload our app's assets to CyVerse.
 
 ##### Storing App assets with CyVerse
 
-[on hold]
+We'll upload data to the datastore using the Discovery Environment (DE), however, the CyVerse datastore uses iRods under the hood, so you could use <a href="https://docs.irods.org/master/icommands/user/">icommands</a> as well. For more details, see the <a href="https://pods.iplantcollaborative.org/wiki/display/DS/Using+iCommands">CyVerse wiki</a>.
+
+First, login to the DE at [https://de.iplantcollaborative.org/]. You'll be presented with a desktop like environment. Click on the "Data" button. This will open up a file manager window, with a file tree on the left hand side. Here, click on the folder with your username (at the top). We'll create a new folder to hold our apps first. Go to "File" and select "New Folder...". Name the new folder "EI_tutorial" and click "OK" to confirm. Navigate to our newly created folder by clicking on it. This is where our app's assets will live, which we'll create in the next sections.
+
+To develop an app on CyVerseUK system it would be a good idea to make the assets live in our systems.
 
 ##### Creating the App assets
 
@@ -283,13 +287,12 @@ Next, we'll need a test script that test our app with some default data. This is
 ```
 #!/bin/bash
 return true
-```  
-Finally we'll need to provide the BLAST executables. These can be obtained from the NCBI ftp server.
-
-[ on hold ]
+```   
+Finally we'll need to provide the BLAST executables. These can be obtained from the NCBI ftp server.  
+Now that we have everything, let's get our assets setup in the datastore. Go back to your DE window, and go the the #EI_tutorial folder under your username (if you weren't already there). Create a folder called lib, and navigate to it. We'll put our BLAST executables here. Go to the "Upload" menu on the top left-hand corner of the file navigation window. The easiest way is to upload the executables from this repo directly, so choose "Import from URL...".
 
 The wrapper script should perform all the checks that the Agave API doesn't support (mutually inclusive or exclusive parameters for example), and ideally return the proper error before running the Docker container. It may be useful to use the wrapper script to delete any new files that is not needed from the working directory, to avoid them to be archived.  
-In our case there is some additional logic in the wrapper scripts to allow some automatatic tasks in the virtual machines to perform as expected and to integrate the system with the webapp (<a href="http://cyverseuk.herokuapp.com/">CyVerseUk</a>). You don't usually have to worry about this.  
+In our case there is some additional logic in the wrapper scripts to allow some automatic tasks in the virtual machines to perform as expected and to integrate the system with the webapp (<a href="http://cyverseuk.herokuapp.com/">CyVerseUk</a>). You don't usually have to worry about this.  
 
 ##### Registering App in Agave
 
@@ -342,7 +345,7 @@ docker run <image_name[:tag]> /bin/bash -c "command1;command2...;".
 ####<div id="condor">Condor integration</div>
 
 The HPC on CyVerseUk infrastructure is using HTCondor scheduler, so the `wrapper.sh` is not enough to run the app, but a `HTCondorSubmit.htc` script is needed as well.  
-The HTCondorSubmit.htc file will be in the following form:
+The HTCondorSubmit.htc file will be in the following form:  
 <details>
  <summary>Expand source</summary>
  <p>
@@ -357,7 +360,7 @@ transfer_output_files   = <files/folder to transfer separated by commas>
 when_to_transfer_output = ON_EXIT
 request_memory          = 100G
 ```  
-</p></details>  
+</p></details>   
 This HTCondor submit has to be generated by the `wrapper.sh` since we can't know in advance arguments and inputs files.  
 `transfer_output_files` is not needed if the output is in the working directory. A good idea is to create, when possible, all the output files in a subdirectory (e.g. `output`) of the working directory, so that the transfer is easier.  
 If transferring executables in `transfer_input_files`, make sure to restore the right permissions in the wrapper script (e.g. `chmod u+x <file_name>`).  
@@ -377,7 +380,7 @@ can be found both in the <a href=https://de.iplantcollaborative.org/de/>DE</a>, 
 
 ###<div id="running">Running an App from command line</div>
 
-Finally, we can run our App! We'll need one more (short) JSON file to run a new job:
+Finally, we can run our App! We'll need one more (short) JSON file to run a new job:  
 <details>
   <summary>Expand source</summary>
   <p>  
@@ -392,7 +395,7 @@ Finally, we can run our App! We'll need one more (short) JSON file to run a new 
   }
 }
 ```
-</p></details>  
+</p></details>   
 We'll save this file as RunApp.json and submit it as a job with the `jobs-submit` command:  
 ```jobs-submit -v -W -F RunApp.json```
 The -W flag in this command tells it to keep watching the job in the current window, with can be stopped with `Ctrl-C`.  
