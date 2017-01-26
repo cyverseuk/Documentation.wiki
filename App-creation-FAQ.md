@@ -184,7 +184,7 @@ API password: *enter your CyVerse password*
 Successfully created client cli_client
 key: *somekeytoken*
 secret: *somesecrettoken*
-user@server:~$ auth-tokens-create
+user@server:~$ auth-tokens-create -S
 API password:
 Token for iplantc.org:username successfully refreshed and cached for 14400 seconds
 *sometoken*
@@ -217,7 +217,7 @@ After you've created credentials and install the agave command line tools, run `
 
 #### I get an error saying "Invalid credentials".
 
-After you've registered your credentials, your token will expire after 4 hours. You can run `auth-tokens-refresh` to refresh it.
+After you've registered your credentials, your token will expire after 4 hours. You can run `auth-tokens-refresh -S` to refresh it.
 
 #### I get an error saying "No permissions to publish app on system X" when trying to register an app.
 
