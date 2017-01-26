@@ -23,6 +23,8 @@
   * <a href="#how-do-i-use-user-parameters-and-files-with-my-job">How do I use user parameters and files with my job?</a>
   * <a href="#can-i-create-a-personal-folder-in-the-cyverse-uk-storage-system">Can I create a personal folder in the CyVerse UK Storage system?</a>
 
+**************************
+
 ### <div id="general_q">General questions</div>
 
 #### <div id="faq1">What do I need to create an Agave app?</div>
@@ -223,6 +225,8 @@ After you've registered your credentials, your token will expire after 4 hours. 
 
 A tenant is which Agave API you want to use (there is more than one copy running in the world). A system is which hardware within the tenant you want to use.
 
+*****************
+
 ### Running your app, HTCondor & Docker
 
 #### How is my app submitted to the job system?
@@ -238,6 +242,8 @@ _**Remember to version your images! Pulling the `:latest` tag will not always ge
 #### Where do my input files go?
 
 Input files are submitted through Agave. If they are stored in an Agave system, you can refer to them using an agave link e.g. : "agave://some-storage-system/home/yourdir/file.txt". They can also be in a web accessible location e.g.: "http://github.com/you/repo/file.txt". These files will then be copied by agave into the execution working directory.
+
+**************
 
 ### Job Management
 
