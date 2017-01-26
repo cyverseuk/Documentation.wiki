@@ -402,6 +402,7 @@ The -W flag in this command tells it to keep watching the job in the current win
 After your job has completed, your outputs, logs and error messages will be in a folder that is generated automatically on your apps storage system (which is the CyVerse data store in our case, but you can modify this at run time in a JSON field). To view them on the CyVerse data store, check the "archive" folder under your username. All your job output will be in a separate subfolder under the "jobs" folder.  
 
 Alternatively you will be able to run your jobs through one of the available web interfaces.  
-**Known problems with the DE:** not all the teams are building apps the same way, this led to some functionality not being available for Agave apps. In particular you may define an input field as accepting multiple files, but the GUI will not allow for multiple file selection. In this case you will have to submit a JSON via command line or use <a href="http://cyverseuk.herokuapp.com/">http://cyverseuk.herokuapp.com/</a> (only for apps hosted on the EI system).
+
+**Known problems with the DE:** not all the teams are building apps the same way, this led to some functionalities not being available for Agave apps. In particular you may define an input field as accepting multiple files, but the GUI will not allow for multiple file selection. In this case you will have to submit a JSON via command line or use <a href="http://cyverseuk.herokuapp.com/">http://cyverseuk.herokuapp.com/</a> (only for apps hosted on the EI system).
 
 *******
