@@ -3,7 +3,7 @@
   * <a href="#what-should-the-app-description-file-contain">What should the app description file contain?</a>
   * <a href="#what-should-the-wrapper-script-contain">What should the wrapper script contain?</a>
   * <a href="#what-does-the-htcondor-submit-template-do">What does the HTCondor submit template do?</a>
-  * <a href="#where-do-my-app-assers-live-deployment-system">Where do my app assets live (deployment system)?</a>
+  * <a href="#where-do-my-app-assets-live-deployment-system">Where do my app assets live (deployment system)?</a>
   * <a href="#where-does-my-app-execute-execution-system">Where does my app execute (execution system)?</a>
   * <a href="#where-should-i-put-my-app-files">Where should I put my app files?</a> 
   * <a href="#where-is-the-app-working-directory">Where is the app working directory?</a>
@@ -144,7 +144,7 @@ exit 0
 
 The submit template contains the 'front matter' for a condor submission file, as documented here. After the arguments and inputs lines are added, it can be submitted to the condor cluster using the `condor_submit` command.
 
-####where do my app assets live (deployment system)?
+#### Where do my app assets live (deployment system)?
 
 The files related to your app (wrapper, submit template, any other files you need to execute) are stored on the **deployment system**. For CyVerse UK at EI, this is named 'cyverseUK-storage2'. This is known in the VM environment as 'condor-master' and it is also where our main Isilon storage is mounted. See other apps on that system for the directory structure, which is in flux at the time of writing.
 
