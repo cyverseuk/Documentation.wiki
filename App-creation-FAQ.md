@@ -137,3 +137,118 @@ condor_tail -f $jobid
 exit 0
 ```
 </p></details>
+
+#### What does the HTCondor submit template do?
+
+The submit template contains the 'front matter' for a condor submission file, as documented here. After the arguments and inputs lines are added, it can be submitted to the condor cluster using the `condor_submit` command.
+
+####where do my app assets live (deployment system)?
+
+The files related to your app (wrapper, submit template, any other files you need to execute) are stored on the **deployment system**. For CyVerse UK at EI, this is named 'cyverseUK-storage2'. This is known in the VM environment as 'condor-master' and it is also where our main Isilon storage is mounted. See other apps on that system for the directory structure, which is in flux at the time of writing.
+
+#### Where does my app execute (execution system)?
+
+The execution of your app consists of the copying of all input files from wherever they may be to a working directory on the **execution system**. After that the wrapper script will be processed by Agave and executed. **This is all handled by Agave**. This means that you have no influence over where files go or what their path will be, this will be filled in by Agave in your wrapper.sh when setup correctly.
+
+#### Where should I put my app files?
+
+Your app assets need to be stored on the deployment system. They will be copied to the execution system whenever a job is run, together with the user inputs.
+
+#### Where is the app working directory?
+
+The app working directory is created on the execution system. The absolute location may vary, so you should not use absolute paths anywhere.
+
+#### How do I register Agave credentials?
+
+You will need to register for a (free) CyVerse account first <a href="https://user.cyverse.org/">here</a>. Then, setup Agave credentials by following the following steps. It might help to download and install the <a href="https://github.com/cyverse/cyverse-sdk">agave command line tool</a> on your PATH to allow you to run agave commands easier. We will assume you have the tools installed in the following guide:  
+<details>
+ <summary>Expand source</summary>
+ <p>
+ ``` 
+user@server:~$ tenants-init
+Please select a tenant from the following list:
+[0] agave.prod
+[1] araport.org
+[2] designsafe
+[3] iplantc.org
+[4] irec
+[5] irmacs
+[6] sgci
+[7] tacc.prod
+[8] vdjserver.org
+Your choice [3]: 3
+user@server:~$ clients-create -N cli_client -u username -S
+API password: *enter your CyVerse password*
+Successfully created client cli_client
+key: *somekeytoken*
+secret: *somesecrettoken*
+user@server:~$ auth-tokens-create
+API password:
+Token for iplantc.org:username successfully refreshed and cached for 14400 seconds
+*sometoken*
+user@server:~$
+```
+</p></details>
+
+#### How do I start an Agave job?
+
+After you've created credentials and install the agave command line tools, run `jobs-submit -F runexample.json` to submit a new job. An example job submission file is shown here:  
+<details>
+ <summary>Expand source</summary>
+ <p>
+ ```
+{
+  "name" : "example",
+  "appId": "example-0.1.1",
+  "archive": "true",
+  "batchQueue": "normal",
+  "inputs": {
+    "input1" : "http://github.com/youruser/yourrepo/file.txt",
+  },
+  "parameters": {
+    "param1" : 2
+    "param2" : "something interesting"
+  }
+}
+```
+</p></details>
+
+#### I get an error saying "Invalid credentials".
+
+After you've registered your credentials, your token will expire after 4 hours. You can run `auth-tokens-refresh` to refresh it.
+
+#### I get an error saying "No permissions to publish app on system X" when trying to register an app.
+
+#### What is the difference between a tenant and a system? and why do I need to specify a tenant?
+
+A tenant is which Agave API you want to use (there is more than one copy running in the world). A system is which hardware within the tenant you want to use.
+
+### Running your app, HTCondor & Docker
+
+#### How is my app submitted to the job system?
+
+The app is submitted to the HTCondor cluster through the wrapper script. This means your wrapper script must call condor_submit at some point with a valid submission file, otherwise it will run on the submission node which will congest the cluster.
+
+#### How do I create a Docker image for running a job?
+
+Current practice is to publish a Dockerfile (described <a href="https://docs.docker.com/engine/reference/builder/">here</a> and in [[ Docker ]]) in a GitHub repository, preferably a specific repository for your single app. This will allow you to create an Automated Build on the <a href="https://hub.docker.com/">Docker hub</a>, which builds a Docker image from your Dockerfile. If you then specify the name of your docker image in your HTCondor submission template, HTCondor will pull the image automatically. 
+
+_**Remember to version your images! Pulling the `:latest` tag will not always get the most up to date image!**_
+
+#### Where do my input files go?
+
+Input files are submitted through Agave. If they are stored in an Agave system, you can refer to them using an agave link e.g. : "agave://some-storage-system/home/yourdir/file.txt". They can also be in a web accessible location e.g.: "http://github.com/you/repo/file.txt". These files will then be copied by agave into the execution working directory.
+
+### Job Management
+
+#### How are input files transferred?
+
+Once the inputs are copied into place by Agave, they are distributed to the relevant compute node by HTCondor. When running a job using Docker, it will copy your files into a volume in the docker container and make them accessible. It is important to explicitly list all the input files you expect to be transferred in the `transfer_inputs` line in the submission file.
+
+#### How are output files transferred?
+
+HTCondor monitors your jobs working directory for changes, and will transfer any files that have been newly created since the job start. If you want to explicitly list the outputs that you want transferred back, use the `transfer_output_files` directive, documented in more detail <a href="https://research.cs.wisc.edu/htcondor/manual/v7.6/2_5Submitting_Job.html#SECTION00354300000000000000">here</a>.
+
+#### How do I use user parameters and files with my job?
+
+User parameters and inputs are transferred into your jobs working directory. Their name, locations and values will be substituted in your wrapper.sh and are thus present in your execution script. They can be fed to the HTCondor submission file using the 'arguments' and `transfer_input_files` directives after which HTCondor will manage their transfer.
