@@ -403,6 +403,8 @@ After your job has completed, your outputs, logs and error messages will be in a
 
 Alternatively you will be able to run your jobs through one of the available web interfaces.  
 
-**Known problems with the DE:** not all the teams are building apps the same way, this led to some functionalities not being available for Agave apps. In particular you may define an input field as accepting multiple files, but the GUI will not allow for multiple file selection. In this case you will have to submit a JSON via command line or use <a href="http://cyverseuk.herokuapp.com/">http://cyverseuk.herokuapp.com/</a> (only for apps hosted on the EI system).
+**Known problems with the DE:** not all the teams are building apps the same way, this led to some functionalities not being available for Agave apps. In particular you may define an input field as accepting multiple files, but the GUI will not allow for multiple file selection. The same appears to be happen with AgaveToGo as well. In this case you will have to submit a JSON via command line or use <a href="http://cyverseuk.herokuapp.com/">http://cyverseuk.herokuapp.com/</a> (only for apps hosted on the EI system).
+
+**Known problem with AgaveToGo:** it looks like some disabled apps keeps showing up in the list (they can't be used though).
 
 *******
