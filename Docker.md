@@ -45,6 +45,27 @@ docker build -t image_name[:tag] path/to/Dockerfile
 Each image can be provided at build time with a tag (default one is `latest`). (it's a good idea to have one Dockerfile per folder, hence you can run the previous command in ```.```).  
 Please *always* provide a tag if you wish to use the container to run an app on the CyVerse system. Pulling `:latest` doesn't assure to have the most update app on the system, and hide some possibly important information to the final user/poor debugger person.
 
+#### Building a Docker Image interactively
+
+It is possible to build a Docker image interactively instead of writing a Dockerfile. This is *not* the best practice in production as it doesn't provide documentation and automation between GitHub and DockerHub. Nevertheless it may be useful for testing, debugging or private use.  
+The user has to run a container interactively (the base image to use is up to them):  
+```docker run --name container_name -ti ubuntu:16.04```  
+The `--name` option allow the user to name the container, so that it's easier to refer to it later.  
+Once in the interactive session in the container the user can run all the commands they want (installing packages, writing script and so on). Let's say we want to our new image to provide vim.  
+```root@ID:/# apt-get update && apt-get install vim```  
+Then we exit the container:  
+```root@ID:/# exit```  
+Now we can list all the container:  
+```docker ps -a```  
+The command will return something similar to the following:  
+``` 
+CONTAINER ID        IMAGE                         COMMAND                   CREATED             STATUS                          PORTS               NAMES
+1a3aa61f6bc2        ubuntu:16.04                  "/bin/bash"               2 minutes ago       Exited (0) About a minute ago                       container_name  
+```  
+Now we can commit the container as a new image:  
+```docker commit container_name my_new_image```  
+If we didn't name the container we can use the ID instead.  The user is then able to run the new image as usual.  
+
 #### DockerHub and Automated Build
 
 To make an image publicly available this needs to be uploaded in DockerHub (or some other register, you may want to collaborate to Biocontainers, if your image adhere with their guidelines). You will have to create an account for yourself/your organization and follow the official documentation. To summarize use the following command:  
