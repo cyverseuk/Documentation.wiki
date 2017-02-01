@@ -113,9 +113,12 @@ For our purposes we may need to mount a local directory into a container. The co
 
 * You can mount multiple data volumes (using the `-v` option multiple times).
 * >Data volumes are designed to persist data, independent of the container’s life cycle. Docker therefore never automatically deletes volumes when you remove a container, nor will it “garbage collect” volumes that are no longer referenced by a container.  
+  >A Docker data volume persists after a container is deleted.
   Therefore is possible to create and add a data volume without necessarily link it to a local folder.  
 * It is possible to mount a single file instead of a directory.  
 * If your final aim is to use the Docker for CyverseUk applications, note that volumes are not supported by HTCondor (it uses instead `transfer_input_files`).  
+* To list volumes run the following command:  
+  ```docker volume ls```
 
 ****************
 
