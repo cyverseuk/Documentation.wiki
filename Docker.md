@@ -4,6 +4,7 @@
 * <a href="#creating-a-docker-image">Creating a Docker Image</a>
 * <a href="#build-a-docker-image">Build a Docker Image</a>
 * <a href="#run-a-container">Run a Container</a>
+* <a href="#data-volumes">Data Volumes</a>
 * <a href="#more-on-docker">More on Docker</a>
 * <a href="#condor-integration">Condor integration</a>
 
@@ -97,7 +98,24 @@ CONTAINER ID        IMAGE                         COMMAND                   CREA
 ```  
 Now we can commit the container as a new image:  
 ```docker commit container_name my_new_image```  
-If we didn't name the container we can use the ID instead.  The user is then able to run the new image as usual.  
+If we didn't name the container we can use the ID instead.  The user is then able to run the new image as usual. 
+
+*******************
+
+###Data Volumes  
+
+Often you will want to work with or process your data in a Docker container.  
+For our purposes we may need to mount a local directory into a container. The command for doing so is the following:  
+```docker run -v /path/to/local/folder:/volume <image>[:<tag>]```  
+**Important:** default is to mount in read-write mode, so if there is a possibility to delete or corrupt your files make a copy before. (Alternatively there's an option to mount as read-only `:ro`)  
+
+#####Notes  
+
+* You can mount multiple data volumes (using the `-v` option multiple times).
+* >Data volumes are designed to persist data, independent of the container’s life cycle. Docker therefore never automatically deletes volumes when you remove a container, nor will it “garbage collect” volumes that are no longer referenced by a container.  
+  Therefore is possible to create and add a data volume without necessarily link it to a local folder.  
+* It is possible to mount a single file instead of a directory.  
+* If your final aim is to use the Docker for CyverseUk applications, note that volumes are not supported by HTCondor (it uses instead `transfer_input_files`).  
 
 ****************
 
