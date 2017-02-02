@@ -215,7 +215,7 @@ Next, we'll specify where and how the app will run:
  <p>
  ```
 "executionSystem"  : "myhost.example.org",
-"deploymentPath"   : "username/apps/tgac_tutorial",
+"deploymentPath"   : "username/apps/EI_tutorial",
 "templatePath"     : "wrapper.sh",
 "testPath"         : "test.sh",
 "parallelism"      : "SERIAL",
@@ -223,6 +223,7 @@ Next, we'll specify where and how the app will run:
 </p></details>    
 When specifying an `executionSystem` only like above, *you must make sure your app assets are already present on the system!*. This means that you need admin access to your execution system. Often this is not the case. To remedy this, we can store our apps assets on the CyVerse Datastore and specify a "deploymentSystem" parameter like so:  
 ```"deploymentSystem" : "data.iplantcollaborative.org",```  
+If you are planning to publish your app with CyVerseUk we'd ask to add the `"ontology"` fields with a list of EDAM URI and the `"tag" : [ "CyverseUK"]`. You can easily see some complete JSON examples in this organization's repositories.
 Finally, we'll specify our apps inputs:    
 <details>
   <summary>Expand source</summary>
