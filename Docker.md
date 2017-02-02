@@ -35,7 +35,7 @@ ${variable:-word}
 ${variable:+word}
 ```  
 `MANTAINER` is the author of the image. Note that in the meanwhile `MAINTAINER` have been deprecated, so from now on it will be listed as a key-value pair in `LABEL`.  
-`ENTRYPOINT` may provide a default command to run when starting a new container making the docker image an executable.
+`ENTRYPOINT` may provide a default command to run when starting a new container making the docker image an executable. (It's possible though to override the `ENTRYPOINT` instruction at run time with the `--entrypoint` flag).  
 
 ###<div id="build_image">Build a Docker Image</div>
 
