@@ -48,11 +48,13 @@ Please *always* provide a tag if you wish to use the container to run an app on 
 
 #### DockerHub and Automated Build
 
-To make an image publicly available this needs to be uploaded in DockerHub (or some other register, you may want to collaborate to Biocontainers, if your image adhere with their guidelines). You will have to create an account for yourself/your organization and follow the official documentation. To summarize use the following command:  
+To make an image publicly available this needs to be uploaded in DockerHub (or some other registry, you may want to collaborate to Biocontainers, if your image adhere with their guidelines). You will have to create an account for yourself/your organization and follow the official documentation. To summarize use the following command:  
 ```
 docker tag <image_ID> <DockerHub_username/image_name[:tag]>
 ```  
-`<image_ID>` can be easily determined with `docker images`. Note that <DockerHub_username/image_name> needs to be manually created in DockerHub *prior* to the above command to be run.
+`<image_ID>` can be easily determined with `docker images`. ~~Note that <DockerHub_username/image_name> needs to be manually created in DockerHub *prior* to the above command to be run. (this is not true anymore)~~  
+After this you need to push the image:  
+```docker push <DockerHub_username/image_name[:tag]>```  
 CyVerseUK Docker images can be found under the <a href=https://hub.docker.com/u/cyverseuk/>cyverseuk</a> organization.  
 ![Dockerhub view of CyVerse organization](https://raw.githubusercontent.com/cyverseuk/Documentation/master/media/dockerhub_view.png)  
 We are using automated build, that allows to trigger a new build every time the linked GitHub repository is updated.  
