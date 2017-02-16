@@ -3,9 +3,9 @@
 The CyVerse UK project is funded by a BBSRC grant and is a collaboration between The Earlham Institute (EI) in Norwich, University of Warwick, University of Liverpool, and University of Nottingham. The goal is to establish an overseas node of the CyVerse platform to facilitate a wide range of life science research. See <a href="http://cyverseuk.org/">http://cyverseuk.org/</a> for news and updates; this wiki is meant as a technical reference for the project.
 
 * <a href="#about-cyverse">About CyVerse</a>
-* <a href="#iplant-uk">iPlant UK</a>
+* <a href="#cyverse-uk">iPlant UK</a>
     * <a href="#hardware-overview">Hardware overview</a>
-    * <a href="uk-developed-tools">UK developed tools</a>
+    * <a href="#uk-developed-tools">UK developed tools</a>
 
 ## About CyVerse
 
