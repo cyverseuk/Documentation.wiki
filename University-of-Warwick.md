@@ -8,7 +8,7 @@ We give details on the first option and interested users may try the other two o
 
 ## CyVerse Discovery Environment
 
-All of our applications on the [CyVerse Discovery Environment](https://de.cyverse.org/) are searchable using the "**uk cyverse**" keyword in the application search box.
+All of our applications on the [CyVerse Discovery Environment](https://de.cyverse.org/de) are searchable using the "**uk cyverse**" keyword in the application search box.
 
 Below is a screenshot showing the search in action:
 ![Search for CyVerse UK apps](https://cyversewarwick.github.io/images/Search_Apps.png)
