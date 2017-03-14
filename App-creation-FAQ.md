@@ -14,8 +14,8 @@
 * <a href="#running-your-app-htcondor--docker">Running your app, HTCondor & Docker</a>
   * <a href="#how-is-my-app-submitted-to-the-job-system">How is my app submitted to the job system?</a>
   * <a href="#how-do-i-create-a-docker-image-for-running-a-job">How do I create a Docker image for running a job?</a>
-  * <a href="#automated-builds-from-github">How Do I connect my app on Github with Docker (automated builds from github)?</a>
-  * <a href="#How-do-I-version-my-Docker-file-using-git">How do I version my Docker file using git?</a>
+  * <a href="#how-do-i-connect-my-app-on-github-with-docker-automated-builds-from-github">How do I connect my app on Github with Docker (automated builds from github)?</a>
+  * <a href="#how-do-i-version-my-docker-file-using-git">How do I version my Docker file using git?</a>
   * <a href="#where-do-my-input-files-go">Where do my input files go?</a>
 * <a href="#job-management">Job management</a> 
   * <a href="#how-are-input-files-transferred">How are input files transferred?</a>
@@ -27,19 +27,20 @@
 
 **************************
 
-### [General questions](#general-questions)
+### General questions
 
-#### [What do I need to create an Agave app?](#what-do-i-need-to-create-an-agave-app)
+#### What do I need to create an Agave app?
 
 You will need an app description file (JSON), a wrapper script, a test script and a template submission file for HTCondor (optional). See the <a href="https://github.com/cyverseuk/renseq">renseq</a> app repository for examples.
 
-####  [What should the app description file contain?](#what-should-the-app-description-file-contain)
+####  What should the app description file contain?
 
 The app description file contains JSON describing the app. It is documented in detail <a href="http://developer.agaveapi.co/#apps">here</a>. This is an example app description file, containing the minimum fields that are needed:  
+
 <details>
   <summary>Expand source</summary>
-  <p>
-  ```
+  <pre><code>
+  
 {
   "name"          : "example",
   "label"         : "Example app",
@@ -106,43 +107,41 @@ The app description file contains JSON describing the app. It is documented in d
     }
   ]
 }
-```
-</p></details>
+  
+</code></pre></details>
 
-#### [What should the wrapper script contain?](#what-should-the-wrapper-script-contain)
+#### What should the wrapper script contain?
 
 The wrapper script is executed on your execution system by Agave after expansion of the variables in it. See <a href="http://developer.agaveapi.co/#wrapper-templates">here</a> for details. This is an example wrapper script for the app described above:  
 <details>
  <summary>Expand source</summary>
-  <p>
-  ```
+  <pre><code>
 #!/bin/bash
  
-# create the submission file from the template
+#create the submission file from the template
 cp lib/templatesubmit.htc lib/condorsubmit.htc
   
-# create the arguments entry using our parameters (the ids are the same as given in the app description JSON)
+#create the arguments entry using our parameters (the ids are the same as given in the app description JSON)
 echo arguments = ${param1} ${param2} >> lib/condorsubmit.htc
  
-# create the input_files entry using out inputs
+#create the input_files entry using out inputs
 echo transfer_input_files = ${input1} >> lib/condorsubmit.htc
   
-# add the 'queue' line to submit 1 job
+#add the 'queue' line to submit 1 job
 echo queue >> lib/condorsubmit.htc
   
-# submit our job to HTCondor and store the job id
+#submit our job to HTCondor and store the job id
 jobid=`condor_submit lib/condorsubmit.htc`
 jobid=`echo $jobid | sed -e 's/Sub.*uster //'`
 jobid=`echo $jobid | sed -e 's/\.//'`
  
-# follow the progress of our job with condor_tail, which exits when the job is done
+#follow the progress of our job with condor_tail, which exits when the job is done
 condor_tail -f $jobid
  
 exit 0
-```
-</p></details>
+</code></pre></details>
 
-#### [What does the HTCondor submit template do?](#what-does-the-htcondor-submit-template-do)
+#### What does the HTCondor submit template do?
 
 The submit template contains the 'front matter' for a condor submission file, as documented here. After the arguments and inputs lines are added, it can be submitted to the condor cluster using the `condor_submit` command.There are by now many CyVerseUK submit template examples which you can get inspired from. However, if you are not sure about any syntax, this is a good website to go to: href="http://research.cs.wisc.edu/htcondor/manual/current/condor_submit.html">condor_submit manual</a>  .
 
@@ -168,8 +167,7 @@ The app working directory is created on the execution system. The absolute locat
 You will need to register for a (free) CyVerse account first <a href="https://user.cyverse.org/">here</a>. Then, setup Agave credentials by following the following steps. It might help to download and install the <a href="https://github.com/cyverse/cyverse-sdk">agave command line tool</a> on your PATH to allow you to run agave commands easier. We will assume you have the tools installed in the following guide:  
 <details>
  <summary>Expand source</summary>
- <p>
- ``` 
+ <pre><code>
 user@server:~$ tenants-init
 Please select a tenant from the following list:
 [0] agave.prod
@@ -192,16 +190,14 @@ API password:
 Token for iplantc.org:username successfully refreshed and cached for 14400 seconds
 *sometoken*
 user@server:~$
-```
-</p></details>
+</code></pre></details>
 
 #### How do I start an Agave job?
 
 After you've created credentials and install the agave command line tools, run `jobs-submit -F runexample.json` to submit a new job. An example job submission file is shown here:  
 <details>
  <summary>Expand source</summary>
- <p>
- ```
+ <pre><code>
 {
   "name" : "example",
   "appId": "example-0.1.1",
@@ -215,8 +211,7 @@ After you've created credentials and install the agave command line tools, run `
     "param2" : "something interesting"
   }
 }
-```
-</p></details>
+</code></pre></details>
 
 #### I get an error saying "Invalid credentials".
 
@@ -242,25 +237,25 @@ Current practice is to publish a Dockerfile (described <a href="https://docs.doc
 
 _**Remember to version your images! Pulling the `:latest` tag will not always get the most up to date image!**_
 
-#### [How do I connect my app on Github with Docker ( automated builds from github)](#automated-builds-from-github)?
+#### How do I connect my app on Github with Docker (automated builds from github)?
 
-When you push changes of your App onto Github, Docker can automatically adapt those changes. This is called an automatic build. How to configure automated builds is described href="https://docs.docker.com/docker-hub/github/">here</a>.
+When you push changes of your App onto Github, Docker can automatically adapt those changes. This is called an automatic build. How to configure automated builds is described <a href="https://docs.docker.com/docker-hub/github/">here</a>.
 
 #### How do I version my Docker file using git?
-You can version your Docker-build using git. But you need to manually change the name of your Docker container in the specific HTCcondor submission file. In your local git repo do:
-<details> <p>
+
+You can version your Docker-build using git. But you need to manually change the name of your Docker container in the specific HTCcondor submission file. In your local git repository do:
+```
 git tag -a v0.0.X -m "version X" 
 git push origin v0.0.X
- </p></details>
-
-(You can push all the tags with --tags). Note that you need to specify origin master, as otherwise the tagging does not work. Then, manually add the tag to the HTCcondor submission file. Your version name will appear in the Tag column in the build details on the specific docker automated build.
+```  
+(You can push all the tags with ```--tags```). Note that you need to specify origin, as otherwise the tagging does not work. Then, manually add the tag to the HTCondor submission file. Your version name will appear in the Tag column in the build details on the specific docker automated build table.
 
 #### How do I publish my Docker with the CyVerseUK docker hub?
 Please ask someone from the CyVerseUK team to invite you to the CyVerseUK Organisation and provide them with the email address you have used for your docker account. Please move your automated builds there when it's ready for documentation purposes.
 
 #### Where do my input files go?
 
-Input files are submitted through Agave. If they are stored in an Agave system, you can refer to them using an agave link e.g. : "agave://some-storage-system/home/yourdir/file.txt". They can also be in a web accessible location e.g.: "http://github.com/you/repo/file.txt". These files will then be copied by agave into the execution working directory.
+Input files are submitted through Agave. If they are stored in an Agave system, you can refer to them using an agave link, e.g. ```agave://some-storage-system/home/yourdir/file.txt```. They can also be in a web accessible location, e.g. ```http://github.com/you/repo/file.txt```. These files will then be copied by agave into the execution working directory.
 
 **************
 
