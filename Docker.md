@@ -1,4 +1,4 @@
-##Create and run apps in Docker containers
+## Create and run apps in Docker containers
 
 * <a href="#very-short-docker-overview">Very short Docker Overview</a>
 * <a href="#creating-a-docker-image">Creating a Docker Image</a>
@@ -8,14 +8,14 @@
 * <a href="#more-on-docker">More on Docker</a>
 * <a href="#condor-integration">Condor integration</a>
 
-###<div id="overview">Very short Docker Overview</div>  
+### <div id="overview">Very short Docker Overview</div>  
 
 Docker containers are similar to lightweight virtual machines, but have a different architecture and are organized in layers.  
 For our purposes here we care about them to be lightweight and to provide the user with a virtually isolated environment that includes the application and all its dependencies. Working with Docker containers also enable portability between systems and allow us to provide users with an additional service, in case they don't wish to use Agave applications.  
 
 <a href="http://biocontainers.pro/">Biocontainers</a> offers a long list of bioinformatics containerized applications you may need.  
 
-###<div id="creating_image">Creating a Docker Image</div>
+### <div id="creating_image">Creating a Docker Image</div>
 
 To create a Docker Image you will need to download and install <a href=https://www.docker.com/products/overview>Docker</a> for your distribution.
 The suggestion is to follow the tutorial available on the website to get started.
@@ -37,7 +37,7 @@ ${variable:+word}
 `MANTAINER` is the author of the image. Note that in the meanwhile `MAINTAINER` have been deprecated, so from now on it will be listed as a key-value pair in `LABEL`.  
 `ENTRYPOINT` may provide a default command to run when starting a new container making the docker image an executable. (It's possible though to override the `ENTRYPOINT` instruction at run time with the `--entrypoint` flag).  
 
-###<div id="build_image">Build a Docker Image</div>
+### <div id="build_image">Build a Docker Image</div>
 
 The easier way to build a Docker image once written the Dockerfile is to run the following command:
 ```
@@ -65,7 +65,7 @@ For CyVerseUK images when there is a change in the image, a new build with the s
 
 **Known problems with automate built:** for very big images the automate built will fail (e.g. cyverseuk/polymarker_wheat ~10G) due to a timeout. This works fine by command line. Also in the future we won't need this kind of images (it was basically incorporating a volume) as the storage system will store common data to transfer to Condor.
 
-###<div id="run">Run a Container</div>
+### <div id="run">Run a Container</div>
 
 If running a container locally we often want to run it in interactive mode:  
 ```
@@ -104,14 +104,14 @@ If we didn't name the container we can use the ID instead.  The user is then abl
 
 *******************
 
-###Data Volumes  
+### Data Volumes  
 
 Often you will want to work with or process your data in a Docker container.  
 For our purposes we may need to mount a local directory into a container. The command for doing so is the following:  
 ```docker run -v /path/to/local/folder:/volume <image>[:<tag>]```  
 **Important:** default is to mount in read-write mode, so if there is a possibility to delete or corrupt your files make a copy before. (Alternatively there's an option to mount as read-only `:ro`)  
 
-#####Notes  
+##### Notes  
 
 * You can mount multiple data volumes (using the `-v` option multiple times).
 * >Data volumes are designed to persist data, independent of the container’s life cycle. Docker therefore never automatically deletes volumes when you remove a container, nor will it “garbage collect” volumes that are no longer referenced by a container.  
@@ -124,8 +124,8 @@ For our purposes we may need to mount a local directory into a container. The co
 
 ****************
 
-###<div id="more">More on Docker</div>
-#####_useful commands and tricks_
+### <div id="more">More on Docker</div>
+##### _useful commands and tricks_
 
 * When writing a Dockerfile it is worth noticing the `source` command is not available as the default interpreter is `/bin/sh` (and not `/bin/bash`). A possible solution is to use the following command:  
   ```
