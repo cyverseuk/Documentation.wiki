@@ -27,7 +27,7 @@
 
 **************************
 
-### <div id="general_q">General questions</div>
+### [General questions](#general-questions)
 
 #### <div id="faq1">What do I need to create an Agave app?</div>
 
@@ -242,7 +242,7 @@ Current practice is to publish a Dockerfile (described <a href="https://docs.doc
 
 _**Remember to version your images! Pulling the `:latest` tag will not always get the most up to date image!**_
 
-#### How do I connect my app on Github with Docker ( automated builds from github)?
+#### [How do I connect my app on Github with Docker ( automated builds from github)](#automated-builds-from-github)?
 
 When you push changes of your App onto Github, Docker can automatically adapt those changes. This is called an automatic build. How to configure automated builds is described href="https://docs.docker.com/docker-hub/github/">here</a>.
 
