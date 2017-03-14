@@ -20,10 +20,9 @@
 * <a href="#job-management">Job management</a> 
   * <a href="#how-are-input-files-transferred">How are input files transferred?</a>
   * <a href="#how-are-output-files-transferred">How are output files transferred?</a>
-  * <a href="#my-job-is-stalled-what-to-do">My job is stalled, what to do?</a>
-  * <a href="#how-can-i-track-my-job-progress">How can I track my jobs progress?</a>
+  * ~~<a href="#my-job-is-stalled-what-to-do">My job is stalled, what to do?</a>~~
+  * ~~<a href="#how-can-i-track-my-job-progress">How can I track my jobs progress?</a>~~
   * <a href="#how-do-i-use-user-parameters-and-files-with-my-job">How do I use user parameters and files with my job?</a>
-  * <a href="#can-i-create-a-personal-folder-in-the-cyverse-uk-storage-system">Can I create a personal folder in the CyVerse UK Storage system?</a>
 
 **************************
 
@@ -143,16 +142,15 @@ exit 0
 
 #### What does the HTCondor submit template do?
 
-The submit template contains the 'front matter' for a condor submission file, as documented here. After the arguments and inputs lines are added, it can be submitted to the condor cluster using the `condor_submit` command.There are by now many CyVerseUK submit template examples which you can get inspired from. However, if you are not sure about any syntax, this is a good website to go to: href="http://research.cs.wisc.edu/htcondor/manual/current/condor_submit.html">condor_submit manual</a>  .
-
+The submit template contains the 'front matter' for a condor submission file, as documented here. After the arguments and inputs lines are added, it can be submitted to the condor cluster using the `condor_submit` command.There are by now many CyVerseUK submit template examples which you can get inspired from. However, if you are not sure about any syntax, <a href="http://research.cs.wisc.edu/htcondor/manual/current/condor_submit.html">this</a> is a good website to go to.
 
 #### Where do my app assets live (deployment system)?
 
-The files related to your app (wrapper, submit template, any other files you need to execute) are stored on the **deployment system**. For CyVerse UK at EI, this is named 'cyverseUK-storage2'. This is known in the VM environment as 'condor-master' and it is also where our main Isilon storage is mounted. See other apps on that system for the directory structure, which is in flux at the time of writing.
+The files related to your app (wrapper, submit template, any other files you need to execute) are stored on the **deployment system**. For CyVerse UK at EI, this is named 'cyverseUK-storage2'.
 
 #### Where does my app execute (execution system)?
 
-The execution of your app consists of the copying of all input files from wherever they may be to a working directory on the **execution system**. After that the wrapper script will be processed by Agave and executed. **This is all handled by Agave**. This means that you have no influence over where files go or what their path will be, this will be filled in by Agave in your wrapper.sh when setup correctly.
+The execution of your app consists of the copying of all input files from wherever they may be to a working directory on the **execution system**. After that the wrapper script will be processed by Agave and executed. **This is all handled by Agave**.
 
 #### Where should I put my app files?
 
@@ -219,9 +217,7 @@ After you've registered your credentials, your token will expire after 4 hours. 
 
 #### I get an error saying "No permissions to publish app on system X" when trying to register an app.
 
-#### What is the difference between a tenant and a system? and why do I need to specify a tenant?
-
-A tenant is which Agave API you want to use (there is more than one copy running in the world). A system is which hardware within the tenant you want to use.
+You have to be an admin to publish applications: you can ask the CyVerse team to publish the app for you.
 
 *****************
 
@@ -229,7 +225,7 @@ A tenant is which Agave API you want to use (there is more than one copy running
 
 #### How is my app submitted to the job system?
 
-The app is submitted to the HTCondor cluster through the wrapper script. This means your wrapper script must call condor_submit at some point with a valid submission file, otherwise it will run on the submission node which will congest the cluster.
+The app is submitted to the HTCondor scheduler through the wrapper script. This means your wrapper script must call condor_submit with a valid submission file (you can see the template repository for some examples of how to handle this).
 
 #### How do I create a Docker image for running a job?
 
