@@ -29,11 +29,11 @@
 
 ### [General questions](#general-questions)
 
-#### <div id="faq1">What do I need to create an Agave app?</div>
+#### [What do I need to create an Agave app?](#what-do-i-need-to-create-an-agave-app)
 
 You will need an app description file (JSON), a wrapper script, a test script and a template submission file for HTCondor (optional). See the <a href="https://github.com/cyverseuk/renseq">renseq</a> app repository for examples.
 
-####  <div id="faq2">What should the app description file contain?</div>
+####  [What should the app description file contain?](#what-should-the-app-description-file-contain)
 
 The app description file contains JSON describing the app. It is documented in detail <a href="http://developer.agaveapi.co/#apps">here</a>. This is an example app description file, containing the minimum fields that are needed:  
 <details>
@@ -109,7 +109,7 @@ The app description file contains JSON describing the app. It is documented in d
 ```
 </p></details>
 
-#### <div id="faq3">What should the wrapper script contain?</div>
+#### [What should the wrapper script contain?](#what-should-the-wrapper-script-contain)
 
 The wrapper script is executed on your execution system by Agave after expansion of the variables in it. See <a href="http://developer.agaveapi.co/#wrapper-templates">here</a> for details. This is an example wrapper script for the app described above:  
 <details>
@@ -142,7 +142,7 @@ exit 0
 ```
 </p></details>
 
-#### What does the HTCondor submit template do?
+#### [What does the HTCondor submit template do?](#what-does-the-htcondor-submit-template-do)
 
 The submit template contains the 'front matter' for a condor submission file, as documented here. After the arguments and inputs lines are added, it can be submitted to the condor cluster using the `condor_submit` command.There are by now many CyVerseUK submit template examples which you can get inspired from. However, if you are not sure about any syntax, this is a good website to go to: href="http://research.cs.wisc.edu/htcondor/manual/current/condor_submit.html">condor_submit manual</a>  .
 
