@@ -14,8 +14,8 @@
 * <a href="#running-your-app-htcondor--docker">Running your app, HTCondor & Docker</a>
   * <a href="#how-is-my-app-submitted-to-the-job-system">How is my app submitted to the job system?</a>
   * <a href="#how-do-i-create-a-docker-image-for-running-a-job">How do I create a Docker image for running a job?</a>
-  * <a href="#How Do I connect my app on Github with Docker (automated builds from github)?</a>
-  * <a href="#How do I version my Docker file using git?</a>
+  * <a href="#automated-builds-from-github">How Do I connect my app on Github with Docker (automated builds from github)?</a>
+  * <a href="#How-do-I-version-my-Docker-file-using-git">How do I version my Docker file using git?"</a>
   * <a href="#where-do-my-input-files-go">Where do my input files go?</a>
 * <a href="#job-management">Job management</a> 
   * <a href="#how-are-input-files-transferred">How are input files transferred?</a>
