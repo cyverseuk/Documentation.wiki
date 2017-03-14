@@ -14,6 +14,8 @@
 * <a href="#running-your-app-htcondor--docker">Running your app, HTCondor & Docker</a>
   * <a href="#how-is-my-app-submitted-to-the-job-system">How is my app submitted to the job system?</a>
   * <a href="#how-do-i-create-a-docker-image-for-running-a-job">How do I create a Docker image for running a job?</a>
+  * <a href="#How Do I connect my app on Github with Docker (automated builds from github)?</a>
+  * <a href="#How do I version my Docker file using git?</a>
   * <a href="#where-do-my-input-files-go">Where do my input files go?</a>
 * <a href="#job-management">Job management</a> 
   * <a href="#how-are-input-files-transferred">How are input files transferred?</a>
@@ -142,7 +144,8 @@ exit 0
 
 #### What does the HTCondor submit template do?
 
-The submit template contains the 'front matter' for a condor submission file, as documented here. After the arguments and inputs lines are added, it can be submitted to the condor cluster using the `condor_submit` command.
+The submit template contains the 'front matter' for a condor submission file, as documented here. After the arguments and inputs lines are added, it can be submitted to the condor cluster using the `condor_submit` command.There are by now many CyVerseUK submit template examples which you can get inspired from. However, if you are not sure about any syntax, this is a good website to go to: href="http://research.cs.wisc.edu/htcondor/manual/current/condor_submit.html">condor_submit manual</a>  .
+
 
 #### Where do my app assets live (deployment system)?
 
@@ -238,6 +241,22 @@ The app is submitted to the HTCondor cluster through the wrapper script. This me
 Current practice is to publish a Dockerfile (described <a href="https://docs.docker.com/engine/reference/builder/">here</a> and in [[ Docker ]]) in a GitHub repository, preferably a specific repository for your single app. This will allow you to create an Automated Build on the <a href="https://hub.docker.com/">Docker hub</a>, which builds a Docker image from your Dockerfile. If you then specify the name of your docker image in your HTCondor submission template, HTCondor will pull the image automatically. 
 
 _**Remember to version your images! Pulling the `:latest` tag will not always get the most up to date image!**_
+
+#### How do I connect my app on Github with Docker ( automated builds from github)?
+
+When you push changes of your App onto Github, Docker can automatically adapt those changes. This is called an automatic build. How to configure automated builds is described href="https://docs.docker.com/docker-hub/github/">here</a>.
+
+#### How do I version my Docker file using git?
+You can version your Docker-build using git. But you need to manually change the name of your Docker container in the specific HTCcondor submission file. In your local git repo do:
+<details> <p>
+git tag -a v0.0.X -m "version X" 
+git push origin v0.0.X
+ </p></details>
+
+(You can push all the tags with --tags). Note that you need to specify origin master, as otherwise the tagging does not work. Then, manually add the tag to the HTCcondor submission file. Your version name will appear in the Tag column in the build details on the specific docker automated build.
+
+#### How do I publish my Docker with the CyVerseUK docker hub?
+Please ask someone from the CyVerseUK team to invite you to the CyVerseUK Organisation and provide them with the email address you have used for your docker account. Please move your automated builds there when it's ready for documentation purposes.
 
 #### Where do my input files go?
 
