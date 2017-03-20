@@ -17,7 +17,7 @@ Currently the CyVerse project offers a number of 'products':
 * **Discovery Environment** - A browser-based interface through which researchers can use bioinformatic tools using an easy to use GUI
 * **DNA Subway** - An educational tools for students to explore and learn about bioinformatics
 * **Bisque** - A tool for image management and image metadata management
-* **Data Commons** (coming soon) - A platform to organize, share and manage scientific data
+* **Data Commons** - A platform to organize, share and manage scientific data
 
 In addition to the tools created by the CyVerse collaboration, many external projects that build on the CyVerse resources have been created such as CoGe, iMicrobe and the 1000 Plant Transcriptomes Project.
 
