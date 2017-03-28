@@ -220,9 +220,9 @@ After you've registered your credentials, your token will expire after 4 hours. 
 
 You have to be an admin to publish applications: you can ask the CyVerse team to publish the app for you.
 
-####Is there a Cyverse-sdk command manual?
+#### Is there a Cyverse-sdk command manual?
 
-Th closest to a manual is this tutorial here:  <a href="https://github.com/wjallen/using-agave">agave command line manual/tutorial</a> 
+The closest to a Cyverse-sdk command line manual is this tutorial here:  <a href="https://github.com/wjallen/using-agave"> manual/tutorial</a> 
 
 *****************
 
