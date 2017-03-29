@@ -11,7 +11,7 @@
   * <a href="#how-do-i-start-an-agave-job">How do I start an Agave job?</a>
   * <a href="#i-get-an-error-saying-invalid-credentials">I get an error saying "Invalid credentials".</a>
   * <a href="#i-get-an-error-saying-no-permissions-to-publish-app-on-system-x-when-trying-to-register-an-app">I get an error saying "No permissions to publish app on system X" when trying to register an app.</a>
-  * <a href="#Is there a Cyverse-sdk command manual?">Is there a Cyverse-sdk command manual?</a>
+  * <a href="#is-there-a-cyverse-sdk-command-manual">Is there a Cyverse-sdk command manual?</a>
 * <a href="#running-your-app-htcondor--docker">Running your app, HTCondor & Docker</a>
   * <a href="#how-is-my-app-submitted-to-the-job-system">How is my app submitted to the job system?</a>
   * <a href="#how-do-i-create-a-docker-image-for-running-a-job">How do I create a Docker image for running a job?</a>
