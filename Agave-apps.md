@@ -127,7 +127,7 @@ Like mentioned before, posting your password in plaintext is usually a bad idea.
 </code></pre></details>   
 
 An important thing to note when using keypairs is that your private key should be JSON encoded before pasting it into the JSON file using the jsonpki command:  
-```json-pki --private /path/to/private/id_rsa```  
+```jsonpki --private /path/to/private/id_rsa```  
 If necessary, a password for the file can be specified using `--password`. 
 
 ###### Registering the execution system
