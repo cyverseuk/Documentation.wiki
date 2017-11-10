@@ -8,3 +8,4 @@
   * [[ Docker ]]
   * [[ Agave apps ]]
   * [[ App creation FAQ ]]
+* [[ DE apps ]]
