@@ -1,0 +1,1 @@
+You can also create Docker applications easily in the Discovery Environment.
