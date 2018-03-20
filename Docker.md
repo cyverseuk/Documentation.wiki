@@ -106,6 +106,8 @@ If we didn't name the container we can use the ID instead.  The user is then abl
 
 ### Data Volumes  
 
+*This has since been modified such that the preferred option is now `--mount`. Please refer to the <a href="https://docs.docker.com/storage/volumes/"> official Docker documentation</a> while we update this section.*
+
 Often you will want to work with or process your data in a Docker container.  
 For our purposes we may need to mount a local directory into a container. The command for doing so is the following:  
 ```docker run -v /path/to/local/folder:/volume <image>[:<tag>]```  
