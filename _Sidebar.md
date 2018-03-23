@@ -4,7 +4,7 @@
   * [[ University of Warwick ]]
   * [[ University of Liverpool ]]
   * [[ University of Notthingham ]]
-  * [[ What we are working on right now ]]
+  * **[[ What we are working on right now ]]**
 * [[ Working with Agave ]]
   * [[ Docker ]]
   * [[ Agave apps ]]
