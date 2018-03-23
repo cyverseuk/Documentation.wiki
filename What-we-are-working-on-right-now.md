@@ -1,0 +1,2 @@
+We are currently working on a full federation with the US counterpart.
+This means federate both the storage and the execution systems. The federation will be seamless to the end users, who will be listed as US or UK users and will run their jobs and store their data automatically in the geographically most advantageous location. 
