@@ -29,14 +29,3 @@ Infiniband to interconnect back-end storage systems
 Scheduling: HTCondor  
 Virtualisation: OpenStack (Mirantis Fuel)
 
-## Liverpool
-
-### Hardware
-
-## Warwick
-
-### Hardware
-
-## Nottingham
-
-### Hardware
