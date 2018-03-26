@@ -19,6 +19,13 @@
 * 128 GB RAM
 * 500GB Scratch space
 
+BBSRC 16ALERT awarded additional funds for 40 additional nodes with, 24 with:
+* 24 logical cores each
+* 512GB RAM
+And 16 nodes with:
+* 16 logical cores each
+* 256GB RAM 
+
 #### Networking
 
 Infiniband to interconnect back-end storage systems  
