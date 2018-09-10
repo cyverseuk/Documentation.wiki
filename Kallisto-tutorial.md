@@ -47,7 +47,7 @@ The below example will allow you to build the index and perform the quantificati
   "archive" : true,
   "inputs": {
     "fasta" :  "http://de.iplantcollaborative.org/dl/d/09CF58D0-9EE0-4554-896D-E021184FBD89/test_reference.fa",
-    "fastq" : [ "http://de.iplantcollaborative.org/iplant/home/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761506_R1_001.fastq.gz_fp.trimmed.fastq.gz" ]
+    "fastq" : [ "agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761506_R1_001.fastq.gz_fp.trimmed.fastq.gz" ]
   },
   "parameters" : {
     "index": true,
