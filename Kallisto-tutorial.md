@@ -46,55 +46,23 @@ The below example will allow you to build the index and perform the quantificati
   "appId" : "Kallisto-0.43.0u3",
   "archive" : true,
   "inputs": {
-    "fasta" :  "agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/01_input_fastq_transcriptome/ Arabidopsis_thaliana.TAIR10.36.cdna.all.fa",
+    "fasta" :  "agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/01_input_transcriptome/Arabidopsis_thaliana.TAIR10.36.cdna.all.fa",
     "fastq" : [ "agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761506_R1_001.fastq.gz_fp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761506_R2_001.fastq.gz_rp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761507_R1_002.fastq.gz_fp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761507_R2_002.fastq.gz_rp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761508_R1_003.fastq.gz_fp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761508_R2_003.fastq.gz_rp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761509_R1_004.fastq.gz_fp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761509_R2_004.fastq.gz_rp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761510_R1_005.fastq.gz_fp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761510_R2_005.fastq.gz_rp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761511_R1_006.fastq.gz_fp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761511_R2_006.fastq.gz_rp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761512_R1_007.fastq.gz_fp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761512_R2_007.fastq.gz_rp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761513_R1_008.fastq.gz_fp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761513_R2_008.fastq.gz_rp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761514_R1_009.fastq.gz_fp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761514_R2_009.fastq.gz_rp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761515_R1_010.fastq.gz_fp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761515_R2_010.fastq.gz_rp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761516_R1_011.fastq.gz_fp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761516_R2_011.fastq.gz_rp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/ SRR1761517_R1_012.fastq.gz_fp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761517_R2_012.fastq.gz_rp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761518_R1_013.fastq.gz_fp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761518_R2_013.fastq.gz_rp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761519_R1_014.fastq.gz_fp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761519_R2_014.fastq.gz_rp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761520_R1_015.fastq.gz_fp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761520_R2_015.fastq.gz_rp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761521_R1_016.fastq.gz_fp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761521_R2_016.fastq.gz_rp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761522_R1_017.fastq.gz_fp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761522_R2_017.fastq.gz_rp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/ SRR1761523_R1_018.fastq.gz_fp.trimmed.fastq.gz",
-"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761523_R2_018.fastq.gz_rp.trimmed.fastq.gz"
+"agave://data.iplantcollaborative.org/shared/cyverse_training/tutorials/kallisto/00_input_fastq_trimmed/SRR1761506_R2_001.fastq.gz_rp.trimmed.fastq.gz"
  ]
   },
   "parameters" : {
     "index": true,
     "quant": true,
     "in_name": "Arabidopsis_thaliana.TAIR10.36.cdna.all.fa.index",
-    "output": "pair01_wt_mock_r1",
-    "alg": "quant",
-    "single": true,
-    "frag_len": 100,
-    "sd": 10
+    "output": "pair01_wt_mock_r1"
   }
 }```
 
 The job itself shouldn't take long, but we need time to transfer the files across the Atlantic from the US data store to our system, and if our system is very busy you will be placed in the queue.
+
+Save the above JSON in a file `run_tutorial.json`. To submit the job to CyVerse UK run:
+```jobs-submit -W -F run_tutorial.json```
+This will follow the progress of the job in your terminal window, if you don't want for this to happen, just delete the `-W` flag from the above command.
+Since the JSON specified you want to archive your analyses, once the job is completed the results will be sent back to the US data store and you will be able to navigate the files in the Discovery Environment or with iRODS/CyberDuck.
+
