@@ -54,7 +54,7 @@ The below example will allow you to build the index and perform the quantificati
   },
   "parameters" : {
     "index": true,
-    "quant": true,
+    "alg": "quant",
     "in_name": "Arabidopsis_thaliana.TAIR10.36.cdna.all.fa.index"
   }
 }
