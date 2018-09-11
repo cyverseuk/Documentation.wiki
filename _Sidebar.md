@@ -9,6 +9,7 @@
   * [[ Docker ]]
   * [[ Agave apps ]]
   * [[ App creation FAQ ]]
+  * [[ Kallisto tutorial ]]
 * [[ DE apps ]]
 * [[ Data Store ]]
   * [[ UK Data Commons ]]
