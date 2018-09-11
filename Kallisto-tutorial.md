@@ -55,8 +55,7 @@ The below example will allow you to build the index and perform the quantificati
   "parameters" : {
     "index": true,
     "quant": true,
-    "in_name": "Arabidopsis_thaliana.TAIR10.36.cdna.all.fa.index",
-    "output": "pair01_wt_mock_r1"
+    "in_name": "Arabidopsis_thaliana.TAIR10.36.cdna.all.fa.index"
   }
 }
 ```
