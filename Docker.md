@@ -4,7 +4,7 @@
 * <a href="#creating-a-docker-image">Creating a Docker Image</a>
 * <a href="#build-a-docker-image">Build a Docker Image</a>
 * <a href="#run-a-container">Run a Container</a>
-* <a href="#data-volumes">Data Volumes</a>
+* <a href="#data-storage">Data Storage</a>
 * <a href="#more-on-docker">More on Docker</a>
 * <a href="#condor-integration">Condor integration</a>
 
@@ -104,18 +104,37 @@ If we didn't name the container we can use the ID instead.  The user is then abl
 
 *******************
 
-### Data Volumes  
-
-*This has since been modified such that the preferred option is now `--mount`. Please refer to the <a href="https://docs.docker.com/storage/volumes/"> official Docker documentation</a> while we update this section.*
+### Data Storage  
 
 Often you will want to work with or process your data in a Docker container.  
-For our purposes we may need to mount a local directory into a container. The command for doing so is the following:  
-```docker run -v /path/to/local/folder:/volume <image>[:<tag>]```  
-**Important:** default is to mount in read-write mode, so if there is a possibility to delete or corrupt your files make a copy before. (Alternatively there's an option to mount as read-only `:ro`)  
+There are three types of data storage available in Docker. Here we'll cover only the first two:  
+1. volumes
+2. bind mounts
+3. tmpfs mounts  
+
+**Volumes** and **bind mounts** differs in the fact that, while both store data in the local File System (FS), the former are stored in a FS location managed by Docker, while the latter could be anywhere on the FS. Of course this has implications on security terms and you must think about what's inside the path you are mounting, keeping in mind it could be modified from inside the container.  
+Both volumes and bind mounts can be mounted using the same syntax:
+* with the `--volume` or `-v` flag:  
+  ```
+  --volume <name of the volume for named volumes | empty for anonymous volumes | path to the file or directory to be mounted for bind mounts>:<path/to/be/mounted/to/in/the/container>[:options, e.g. ro for read-only]
+  ```
+* with the `--mount` flag, which consists of a list of key=value pairs:  
+  ```
+  --mount type=<bind | volume | tmpfs>,source=</path/to/source | name_of_volume>,destination=/path/to/destination,[readonly]
+  ```  
+  There are more options available in this syntax, refer to the official documentation.
+
+<details>
+<summary><em>This part has since been modified such that the preferred option is now <code>--mount</code>. Please refer to the <a href="https://docs.docker.com/storage/volumes/"> official Docker documentation</a> and the above text. We leave the following on Data Volumes here as historical documentation on volumes.</em></summary>
+<br/>
+Often you will want to work with or process your data in a Docker container.  
+For our purposes we may need to mount a local directory into a container. The command for doing so is the following:  <br/>
+<code>docker run -v /path/to/local/folder:/volume &lt;image&gt;[:&lt;tag&gt;] </code> <br/>
+<strong>Important:</strong> default is to mount in read-write mode, so if there is a possibility to delete or corrupt your files make a copy before. (Alternatively there's an option to mount as read-only <code>:ro</code>)  </details>
 
 ##### Notes  
 
-* You can mount multiple data volumes (using the `-v` option multiple times).
+* You can mount multiple data volumes.
 * >Data volumes are designed to persist data, independent of the container’s life cycle. Docker therefore never automatically deletes volumes when you remove a container, nor will it “garbage collect” volumes that are no longer referenced by a container.  
   >A Docker data volume persists after a container is deleted.
   Therefore is possible to create and add a data volume without necessarily link it to a local folder.  
@@ -138,6 +157,10 @@ For our purposes we may need to mount a local directory into a container. The co
   ```
   docker ps -a
   ```   
+  Or in the new syntax:
+  ```
+  docker container ls -a
+  ```
 * Remove orphaned volumes from Docker:  
   ```
   sudo docker volume ls -f dangling=true | awk '{print $2}' | tail -n +2 | xargs sudo docker volume rm
