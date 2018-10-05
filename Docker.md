@@ -92,7 +92,7 @@ Once in the interactive session in the container the user can run all the comman
 Then we exit the container:  
 ```root@ID:/# exit```  
 Now we can list all the container:  
-```docker ps -a```  
+```docker container ls -a```  
 The command will return something similar to the following:  
 ``` 
 CONTAINER ID        IMAGE                         COMMAND                   CREATED             STATUS                          PORTS               NAMES
@@ -167,16 +167,16 @@ For our purposes we may need to mount a local directory into a container. The co
   ```  
 * Remove all containers:  
   ```
-  docker ps -a | awk '{print $1}' | tail -n +2 | xargs docker rm
+  docker container -a | awk '{print $1}' | tail -n +2 | xargs docker rm
   ```  
   To avoid accumulating containers it's also possible to run docker with the `--rm` option, that remove the container after the execution.  
 * Remove dangling images (i.e. untagged): (to avoid errors due to images being used by containers, remove the containers first)  
   ```
-  docker images -qf dangling=true | xargs docker rmi
+  docker image ls -qf dangling=true | xargs docker rmi
   ```   
 * Remove dangling images AND the first container that is using them, if any: (may need to be run more than once)  
   ```
-  docker images -qf dangling=true | xargs docker rmi 2>&1 | awk '$1=="Error" {print$NF}' | xargs docker rm
+  docker image ls -qf dangling=true | xargs docker rmi 2>&1 | awk '$1=="Error" {print$NF}' | xargs docker rm
   ```  
   To avoid running the above command multiple times I wrote <a href=https://raw.githubusercontent.com/aliceminotto/EarlhamInstitute_scripts/master/rmi_docker.sh>this script</a> (should work, no guarantees).   
 * See the number of layers:  
@@ -185,7 +185,7 @@ For our purposes we may need to mount a local directory into a container. The co
   ```  
 * See the image size:  
   ```
-  docker images <image_name> | tail -n +2 | awk '{print$(NF-1)" "$NF}'
+  docker image ls <image_name> | tail -n +2 | awk '{print$(NF-1)" "$NF}'
   ```  
 
 Other instructions than the ones listed here are available: `EXPOSE`, `VOLUME`, `STOPSIGNAL`, `CMD`, `ONBUILD`, `HEALTHCHECK`. These are usually not required for our purposes, but you can find more informations in the official Docker Documentation.
